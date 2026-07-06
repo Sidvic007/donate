@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support Our Cause</title>
+<style>
+  :root{
+    --bg1:#1f2937;
+    --bg2:#111827;
+    --accent:#f59e0b;
+    --accent-dark:#d97706;
+    --card:#ffffff;
+    --text-dark:#1f2937;
+    --text-light:#f9fafb;
+    --success:#16a34a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:var(--text-light);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:32px 16px 60px;
+  }
+  header{
+    text-align:center;
+    max-width:600px;
+    margin-bottom:24px;
+  }
+  header h1{
+    font-size:2rem;
+    margin-bottom:8px;
+    color:var(--accent);
+  }
+  header p{
+    color:#d1d5db;
+    line-height:1.5;
+  }
+  .container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:24px;
+    justify-content:center;
+    max-width:900px;
+    width:100%;
+  }
+  .card{
+    background:var(--card);
+    color:var(--text-dark);
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    flex:1 1 320px;
+    max-width:380px;
+  }
+  .card h2{
+    margin-top:0;
+    font-size:1.3rem;
+    color:var(--text-dark);
+    border-bottom:2px solid var(--accent);
+    padding-bottom:8px;
+    margin-bottom:16px;
+  }
+  .qr-wrapper{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+  }
+  .qr-box{
+    width:220px;
+    height:220px;
+    border:3px dashed #9ca3af;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#6b7280;
+    font-size:0.9rem;
+    padding:12px;
+    background:#f9fafb;
+    overflow:hidden;
+  }
+  .qr-box img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+  .qr-note{
+    font-size:0.85rem;
+    color:#4b5563;
+    text-align:center;
+  }
+  form label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+    font-size:0.9rem;
+  }
+  form input, form textarea{
+    width:100%;
+    padding:10px 12px;
+    margin-bottom:16px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    font-size:1rem;
+    font-family:inherit;
+  }
+  form input:focus, form textarea:focus{
+    outline:none;
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(245,158,11,0.2);
+  }
+  .submit-btn{
+    width:100%;
+    padding:12px;
+    background:var(--accent);
+    color:#1f2937;
+    font-weight:700;
+    font-size:1rem;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:background 0.2s ease;
+  }
+  .submit-btn:hover{
+    background:var(--accent-dark);
+    color:#fff;
+  }
+  .thank-you{
+    display:none;
+    background:#ecfdf5;
+    border:1px solid var(--success);
+    color:#065f46;
+    padding:14px;
+    border-radius:8px;
+    margin-top:16px;
+    font-size:0.95rem;
+    text-align:center;
+  }
+  .thank-you.show{ display:block; }
+  .donation-log{
+    margin-top:20px;
+  }
+  .donation-log h3{
+    font-size:1rem;
+    margin-bottom:8px;
+    color:var(--text-dark);
+  }
+  .log-list{
+    max-height:180px;
+    overflow-y:auto;
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+  }
+  .log-item{
+    padding:8px 12px;
+    border-bottom:1px solid #f3f4f6;
+    font-size:0.85rem;
+    display:flex;
+    justify-content:space-between;
+  }
+  .log-item:last-child{border-bottom:none;}
+  .log-empty{
+    padding:12px;
+    text-align:center;
+    color:#9ca3af;
+    font-size:0.85rem;
+  }
+  .total-bar{
+    margin-top:12px;
+    text-align:center;
+    font-weight:700;
+    font-size:1.05rem;
+    color:var(--text-dark);
+  }
+  .music-controls{
+    position:fixed;
+    bottom:16px;
+    right:16px;
+    background:rgba(17,24,39,0.85);
+    padding:10px 14px;
+    border-radius:30px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 6px 16px rgba(0,0,0,0.4);
+    z-index:100;
+  }
+  .music-controls button{
+    background:var(--accent);
+    border:none;
+    color:#1f2937;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:1rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .music-controls input[type=range]{
+    width:80px;
+  }
+  .music-label{
+    font-size:0.75rem;
+    color:#e5e7eb;
+  }
+  footer{
+    margin-top:32px;
+    color:#9ca3af;
+    font-size:0.8rem;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🤝 Support My Cause Please </h1>
+  <p> I am trying to buy a downhill bike, MaaKasam ma sabai ko paisa firta gardinchu tara 1 month ma 2 jana lai. Min\Max Amount 10000. Thank you For your help </p>
+</header>
+
+<div class="container">
+
+  <!-- QR Code Card -->
+  <div class="card">
+    <h2>📱 Scan to Donate</h2>
+    <div class="qr-wrapper">
+      <div class="qr-box" id="qrBox">
+        <br><br>
+        <img src="Image.jpeg" alt="QR Code">
+      </div>
+      <p class="qr-note">Open your banking / payment app, scan the code above, and enter your donation amount.</p>
+    </div>
+  </div>
+
+  <!-- Donation Form Card -->
+  <div class="card">
+    <h2>💌 Let Us Know You Donated</h2>
+    <form id="donationForm">
+      <label for="donorName">Your Name</label>
+      <input type="text" id="donorName" placeholder="e.g. Anita Sharma" required>
+
+      <label for="donorAmount">Amount Donated (NPR)</label>
+      <input type="number" id="donorAmount" placeholder="e.g. 500" min="1" step="any" required>
+
+      <label for="donorMessage">Message (optional)</label>
+      <textarea id="donorMessage" rows="3" placeholder="A note of support..."></textarea>
+
+      <button type="submit" class="submit-btn">Confirm Donation</button>
+    </form>
+    <div class="thank-you" id="thankYouMsg">🙏 Thank you for your generous support!</div>
+
+    <div class="donation-log">
+      <h3>Recent Donations</h3>
+      <div class="log-list" id="logList">
+        <div class="log-empty">No donations recorded yet.</div>
+      </div>
+      <div class="total-bar" id="totalBar">Total Raised: NPR 0</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Thank you for being part of this journey. 💛
+</footer>
+
+<!-- Background Music Controls -->
+<div class="music-controls">
+  <button id="playPauseBtn" title="Play/Pause music">▶</button>
+  <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5">
+  <span class="music-label">Music</span>
+</div>
+
+<!-- Replace src below with your own music file, e.g. "background-music.mp3" -->
+<audio id="bgMusic" loop>
+  <source src="Sansari Maya Bichitra.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+  // ---- Background Music Controls ----
+  const bgMusic = document.getElementById('bgMusic');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const volumeSlider = document.getElementById('volumeSlider');
+
+  bgMusic.volume = volumeSlider.value;
+
+  playPauseBtn.addEventListener('click', () => {
+    if (bgMusic.paused) {
+      bgMusic.play().catch(() => {
+        alert('Please add your music file (replace "your-music-file.mp3") for playback to work.');
+      });
+      playPauseBtn.textContent = '⏸';
+    } else {
+      bgMusic.pause();
+      playPauseBtn.textContent = '▶';
+    }
+  });
+
+  volumeSlider.addEventListener('input', () => {
+    bgMusic.volume = volumeSlider.value;
+  });
+
+  // ---- Donation Form Handling ----
+  const form = document.getElementById('donationForm');
+  const thankYouMsg = document.getElementById('thankYouMsg');
+  const logList = document.getElementById('logList');
+  const totalBar = document.getElementById('totalBar');
+
+  let donations = [];
+  let total = 0;
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const name = document.getElementById('donorName').value.trim();
+    const amount = parseFloat(document.getElementById('donorAmount').value);
+    const message = document.getElementById('donorMessage').value.trim();
+
+    if(!name || isNaN(amount) || amount <= 0){
+      alert('Please enter a valid name and donation amount.');
+      return;
+    }
+
+    donations.unshift({ name, amount, message, time: new Date() });
+    total += amount;
+
+    renderLog();
+    thankYouMsg.classList.add('show');
+    form.reset();
+
+    setTimeout(() => thankYouMsg.classList.remove('show'), 4000);
+  });
+
+  function renderLog(){
+    if(donations.length === 0){
+      logList.innerHTML = '<div class="log-empty">No donations recorded yet.</div>';
+    } else {
+      logList.innerHTML = donations.map(d => `
+        <div class="log-item">
+          <span>${escapeHtml(d.name)}${d.message ? ' — "' + escapeHtml(d.message) + '"' : ''}</span>
+          <span>NPR ${d.amount.toLocaleString()}</span>
+        </div>
+      `).join('');
+    }
+    totalBar.textContent = `Total Raised: NPR ${total.toLocaleString()}`;
+  }
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+</script>
+
+</body>
+</html>
